@@ -355,7 +355,10 @@ $(document).ready(function() {
         updateLineClasses(selected, line, true);
 
         if (!hasMovedDown) {
-            var e = $('.LL' + line);
+            var e = $('.LL' + line + ':visible').first();
+            if (!e.length) {
+                continue;
+            }
             hasMovedDown = true;
             if ($('body').scrollTop() == 0) {
                 // Chrome needs body, Firefox needs html :\
